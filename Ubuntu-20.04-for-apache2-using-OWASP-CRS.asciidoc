@@ -155,7 +155,8 @@ sudo systemctl restart apache2.service
 ----
 
 = Support author
-[Get $100 Credit - Vultr.com](https://www.vultr.com/?ref=8696724-6G)
+
+https://www.vultr.com/?ref=8696724-6G[Get $100 Credit - Vultr.com]
 
 ----
 Limited time offer.
