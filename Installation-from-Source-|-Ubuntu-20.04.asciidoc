@@ -217,8 +217,5 @@ Include /etc/apache2/conf-available/crs-setup.conf
 Include /etc/apache2/rules/*.conf
 ----
 
-Restart apache2 to ensure it is error-free
-
-----
-sudo apache2ctl restart
-----
+Refer to bug AH00526 at the start of Wiki.
+ModSecurity-apache is currently unstable
