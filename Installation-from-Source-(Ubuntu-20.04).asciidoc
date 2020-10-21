@@ -3,9 +3,13 @@ Page uses AsciiDoc markdown
 Preview document before submitting changes
 ////
 
-Warning: ModSecurity-apache is NOT stable; refer to current bug after installation:
+Warning: ModSecurity-apache is NOT stable.
+Also, refer to current bug after installation:
 
 _AH00526: Syntax error on line 106 of /etc/apache2/conf-available/crs-setup.conf: Invalid command 'SecDefaultAction', perhaps misspelled or defined by a module not included in the server configuration_
+
+This is the error we get if we "Include /etc/..." the crs-setup.conf and apache2/rules/*.conf in apache2.conf (see last step).
+To be determined: How to Include crs-setup and rules directory without throwing an error.
 
 = System & Module Info
 
@@ -213,9 +217,14 @@ modsecurity on
 modsecurity_rules_file /etc/apache2/mods-available/modsecurity.conf
 
 # Include coreruleset & rules
-Include /etc/apache2/conf-available/crs-setup.conf
-Include /etc/apache2/rules/*.conf
+#Include /etc/apache2/conf-available/crs-setup.conf
+#Include /etc/apache2/rules/*.conf
 ----
 
-Refer to bug AH00526 at the start of Wiki.
-ModSecurity-apache is currently unstable
+We leave the last two Includes commented and then
+
+----
+sudo nano apache2ctl restart
+----
+
+Server should restart with no errors.
