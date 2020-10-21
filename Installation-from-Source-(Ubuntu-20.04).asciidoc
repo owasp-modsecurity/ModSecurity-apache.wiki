@@ -3,13 +3,13 @@ Page uses AsciiDoc markdown
 Preview document before submitting changes
 ////
 
-Warning: ModSecurity-apache is NOT stable.
-Also, refer to current bug after installation:
+Warning: ModSecurity-apache is *NOT* stable; apparently. Also, refer to current bug after installation:
 
 _AH00526: Syntax error on line 106 of /etc/apache2/conf-available/crs-setup.conf: Invalid command 'SecDefaultAction', perhaps misspelled or defined by a module not included in the server configuration_
 
-This is the error we get if we "Include /etc/..." the crs-setup.conf and apache2/rules/*.conf in apache2.conf (see last step).
-To be determined: How to Include crs-setup and rules directory without throwing an error.
+This is the error we get if we use apache2's *Include* directive on crs-setup and the /rules directory.
+
+TBD: How to Include crs-setup and rules directory without throwing an error.
 
 = System & Module Info
 
