@@ -11,7 +11,7 @@ Press the "circled ?"
 
 = 📚 Documentation
 * ModSecurity version 3
-** https://github.com/SpiderLabs/ModSecurity-apache/wiki/Installation-from-Source-%7C-Ubuntu-20.04[Installation from source] (Ubuntu 20.04)
+** https://github.com/SpiderLabs/ModSecurity-apache/wiki/Installation-from-Source-(Ubuntu-20.04)[Installation from source] (Ubuntu 20.04)
 
 Current bug:
 
