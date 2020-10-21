@@ -36,5 +36,5 @@ Invalid command 'SecDefaultAction', perhaps misspelled or defined by a module no
 = ModSecurity-apache Components
 * https://github.com/SpiderLabs/ModSecurity/tree/v3/master[libModSecurity]
 * https://github.com/SpiderLabs/ModSecurity-apache[Apache Connector]
-* https://github.com/SpiderLabs/ModSecurity-pcap[Pcap Connector] (Needs verification)
-* https://github.com/SpiderLabs/ModSecurity-Python-bindings[Python Bindings] (Needs verification)
+* https://github.com/SpiderLabs/ModSecurity-pcap[Pcap Connector]
+* https://github.com/SpiderLabs/ModSecurity-Python-bindings[Python Bindings]
