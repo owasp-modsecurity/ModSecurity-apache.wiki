@@ -44,13 +44,27 @@ sudo apt install -y apache2 apache2-dev
 sudo systemctl start apache2
 ----
 
-= Install Dependencies & Compile ModSecurity 3.0.4
+= Install Dependencies
 
 Required packages to compile ModSecurity3 on Ubuntu Server 20.04 (Focal)
 
 ----
-sudo apt install -y dh-autoreconf automake pkg-config libyajl-dev libgeoip-dev libmaxminddb-dev liblmdb-dev libfuzzy-dev lua5.3 libcurl4-openssl-dev libfuzzy-dev liblua5.3-dev libcurl4-openssl-dev libxml2-dev libpcre2-dev libpcre3-dev
+sudo apt install -y dh-autoreconf automake pkg-config doxygen valgrind bison flex libyajl-dev libgeoip-dev libmaxminddb-dev liblmdb-dev libfuzzy-dev lua5.3 libcurl4-openssl-dev libfuzzy-dev liblua5.3-dev libcurl4-openssl-dev libxml2-dev libpcre2-dev libpcre3-dev
 ----
+
+== Other Options
+
+To enable the "Other Options"
++ afl fuzzer		(install clang)
++ Building parser	(install bison and flex)
+
+----
+sudo apt install -y clang bison flex
+----
+
+Compilation with the **Other Options** is outlined in the next section.
+
+= Get & Compile ModSecurity 3.0.4
 
 Change --branch "v3/master" to current release if necessary
 
@@ -59,10 +73,49 @@ sudo git clone --single-branch --branch v3/master https://github.com/SpiderLabs/
 cd /opt/ModSecurity
 sudo git submodule init && sudo git submodule update
 sudo ./build.sh
+----
+
+Then run ./configure **or** view section **Compiling with "Other Options"**
+
+----
 sudo ./configure --with-curl=/usr --with-lmdb=/usr
 ----
 
-Ensure "Configuration Output" has found LibCURL, YAJL, LMDB, LibXML2, SSDEEP, and LUA
+== Compilation debug logs
+
+By following this guide, SecDebugLog is enabled with the basic command below.
+
+----
+sudo ./configure --with-curl=/usr --with-lmdb=/usr --enable-debug-logs
+----
+
+== Compiling with "Other Options"
+
+To enable the "Other Options", read the **Other Options** section and add each applicable option to your `sudo ./configure...` command.
+
+   + afl fuzzer (beyond the scope of this guide)
+
+   + Building parser
+
+----   
+--enable-parser-generation
+----
+
+   + pm operations
+
+----   
+--enable-mutex-on-pm
+----
+
+Enabling both, the ./configure will be:
+
+----
+sudo ./configure --with-curl=/usr --with-lmdb=/usr --enable-parser-generation --enable-mutex-on-pm
+----
+
+== Configuration Output
+
+Ensure "Configuration Output" has found LibCURL, YAJL, LMDB, LibXML2, SSDEEP, LUA, and your included other options (as an example, all options are included)
 
 ----
 ModSecurity - v3.0.4-87-g8da787a3 for Linux
@@ -95,11 +148,12 @@ ModSecurity - v3.0.4-87-g8da787a3 for Linux
    + SecDebugLog                                   ....enabled
    + afl fuzzer                                    ....disabled
    + library examples                              ....enabled
-   + Building parser                               ....disabled
-   + Treating pm operations as critical section    ....disabled
-----
+   + Building parser                               ....enabled
+   + Treating pm operations as critical section    ....enabled
 
-Then:
+== Make & Make Install ModSecurity
+
+Make & install
 
 ----
 sudo make
