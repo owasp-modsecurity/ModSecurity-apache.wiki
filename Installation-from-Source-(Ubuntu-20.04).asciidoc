@@ -3,7 +3,9 @@ Page uses AsciiDoc markdown
 Preview document before submitting changes
 ////
 
-Warning: ModSecurity-apache is *NOT* stable; apparently. Also, refer to current bug after installation:
+Warning: ModSecurity-apache is *NOT* stable. Development for ModSec apache connector is outdated.
+
+Also, refer to current bug after installation:
 
 _AH00526: Syntax error on line 106 of /etc/apache2/conf-available/crs-setup.conf: Invalid command 'SecDefaultAction', perhaps misspelled or defined by a module not included in the server configuration_
 
@@ -23,12 +25,14 @@ TBD: How to Include crs-setup and rules directory without throwing an error.
 
 = How this Guide is Written
 
-* Fresh server using non-root user
-* Using directory /opt/ModSecurity for application
-* Using directory /opt/ModSecurity/ModSecurity-apache for module
-* Using directory /opt/ModSecurity/coreruleset for OWASP Rule set
-* Using nano in bash: press "Ctrl + S" to save files, "Ctrl + X" to close
-* Alternatively, press "Ctrl + X", type "Y" & press enter to save & close
+----
+=> Fresh server using non-root user
+=> Using directory /opt/ModSecurity for application
+=> Using directory /opt/ModSecurity/ModSecurity-apache for module
+=> Using directory /opt/ModSecurity/coreruleset for OWASP Rule set
+=> Using nano in bash: press "Ctrl + S" to save files, "Ctrl + X" to close
+=> Alternatively, press "Ctrl + X", type "Y" & press enter to save & close
+----
 
 ----
 sudo apt-get update
@@ -55,11 +59,13 @@ sudo apt install -y dh-autoreconf automake pkg-config doxygen valgrind bison fle
 == Other Options
 
 To enable the "Other Options"
-+ afl fuzzer		(install clang)
+
++ afl fuzzer		(install clang; **beyond scope of this guide**)
+
 + Building parser	(install bison and flex)
 
 ----
-sudo apt install -y clang bison flex
+sudo apt install -y bison flex
 ----
 
 Compilation with the **Other Options** is outlined in the next section.
@@ -75,33 +81,27 @@ sudo git submodule init && sudo git submodule update
 sudo ./build.sh
 ----
 
-Then run ./configure **or** view section **Compiling with "Other Options"**
+Then run ./configure **or** view section https://github.com/SpiderLabs/ModSecurity-apache/wiki/Installation-from-Source-%28Ubuntu-20.04%29/_edit#compiling-with-other-options[Compiling with "Other Options"]
 
 ----
 sudo ./configure --with-curl=/usr --with-lmdb=/usr
 ----
 
-== Compilation debug logs
+If this is how you want to configure, then skip Other Options by going here: https://github.com/SpiderLabs/ModSecurity-apache/wiki/Installation-from-Source-%28Ubuntu-20.04%29/_edit#make--make-install-modsecurity[Make & Make Install ModSecurity].
 
-By following this guide, SecDebugLog is enabled with the basic command below.
-
-----
-sudo ./configure --with-curl=/usr --with-lmdb=/usr --enable-debug-logs
-----
-
-== Compiling with "Other Options"
+=== Compiling with "Other Options"
 
 To enable the "Other Options", read the **Other Options** section and add each applicable option to your `sudo ./configure...` command.
 
-   + afl fuzzer (beyond the scope of this guide)
++ afl fuzzer (beyond the scope of this guide)
 
-   + Building parser
++ Building parser
 
 ----   
 --enable-parser-generation
 ----
 
-   + pm operations
++ pm operations
 
 ----   
 --enable-mutex-on-pm
@@ -113,9 +113,17 @@ Enabling both, the ./configure will be:
 sudo ./configure --with-curl=/usr --with-lmdb=/usr --enable-parser-generation --enable-mutex-on-pm
 ----
 
+=== Compilation debug logs
+
+SecDebugLog appears to be enabled by default (`SecDebugLog....enabled`), but this is the argument for ./configure:
+
+----
+sudo ./configure --with-curl=/usr --with-lmdb=/usr --enable-debug-logs
+----
+
 == Configuration Output
 
-Ensure "Configuration Output" has found LibCURL, YAJL, LMDB, LibXML2, SSDEEP, LUA, and your included other options (as an example, all options are included)
+Ensure "Configuration Output" has found LibCURL, YAJL, LMDB, LibXML2, SSDEEP, LUA, and your included other options (as an example, all options are included except afl fuzzer)
 
 ----
 ModSecurity - v3.0.4-87-g8da787a3 for Linux
@@ -150,6 +158,7 @@ ModSecurity - v3.0.4-87-g8da787a3 for Linux
    + library examples                              ....enabled
    + Building parser                               ....enabled
    + Treating pm operations as critical section    ....enabled
+----
 
 == Make & Make Install ModSecurity
 
