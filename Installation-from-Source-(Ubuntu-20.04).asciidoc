@@ -87,7 +87,7 @@ Then run ./configure **or** view section "Other Options" below.
 sudo ./configure --with-curl=/usr --with-lmdb=/usr
 ----
 
-If this is how you want to configure, then skip Other Options by going here: https://github.com/SpiderLabs/ModSecurity-apache/wiki/Installation-from-Source-(Ubuntu-20.04)#make--make-install-modsecurity[Make & Make Install ModSecurity].
+If this is how you want to configure, then skip Other Options by going here: #make--make-install-modsecurity[Make & Make Install ModSecurity].
 
 === Compiling with "Other Options"
 
