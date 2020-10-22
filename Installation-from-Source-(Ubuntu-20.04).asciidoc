@@ -13,7 +13,7 @@ This is the error we get if we use apache2's *Include* directive on crs-setup an
 
 TBD: How to Include crs-setup and rules directory without throwing an error.
 
-= System & Module Info
+== System & Module Info
 
 ----
     WAF:		ModSecurity 3.0.4
@@ -23,7 +23,7 @@ TBD: How to Include crs-setup and rules directory without throwing an error.
     Rule set:	        OWASP ModSecurity Core Rule Set
 ----
 
-= How this Guide is Written
+== How this Guide is Written
 
 ----
 => Fresh server using non-root user
@@ -38,7 +38,7 @@ TBD: How to Include crs-setup and rules directory without throwing an error.
 sudo apt-get update
 ----
 
-= Install apache2 Server
+== Install apache2 Server
 
 Ensure DNS setup is correct before continuing
 Install apache2 server and apache2-dev libraries
@@ -48,7 +48,7 @@ sudo apt install -y apache2 apache2-dev
 sudo systemctl start apache2
 ----
 
-= Install Dependencies
+== Install Dependencies
 
 Required packages to compile ModSecurity3 on Ubuntu Server 20.04 (Focal)
 
@@ -56,7 +56,7 @@ Required packages to compile ModSecurity3 on Ubuntu Server 20.04 (Focal)
 sudo apt install -y dh-autoreconf automake pkg-config doxygen valgrind bison flex libyajl-dev libgeoip-dev libmaxminddb-dev liblmdb-dev libfuzzy-dev lua5.3 libcurl4-openssl-dev libfuzzy-dev liblua5.3-dev libcurl4-openssl-dev libxml2-dev libpcre2-dev libpcre3-dev
 ----
 
-== Other Options
+=== Other Options
 
 To enable the "Other Options"
 
@@ -70,7 +70,7 @@ sudo apt install -y bison flex
 
 Compilation with the **Other Options** is outlined in the next section.
 
-= Get & Compile ModSecurity 3.0.4
+== Get & Compile ModSecurity 3.0.4
 
 Change --branch "v3/master" to current release if necessary
 
@@ -81,13 +81,13 @@ sudo git submodule init && sudo git submodule update
 sudo ./build.sh
 ----
 
-Then run ./configure **or** view section https://github.com/SpiderLabs/ModSecurity-apache/wiki/Installation-from-Source-%28Ubuntu-20.04%29/_edit#compiling-with-other-options[Compiling with "Other Options"]
+Then run ./configure **or** view section "Other Options" below.
 
 ----
 sudo ./configure --with-curl=/usr --with-lmdb=/usr
 ----
 
-If this is how you want to configure, then skip Other Options by going here: https://github.com/SpiderLabs/ModSecurity-apache/wiki/Installation-from-Source-%28Ubuntu-20.04%29/_edit#make--make-install-modsecurity[Make & Make Install ModSecurity].
+If this is how you want to configure, then skip Other Options by going here: https://github.com/SpiderLabs/ModSecurity-apache/wiki/Installation-from-Source-(Ubuntu-20.04)#make--make-install-modsecurity[Make & Make Install ModSecurity].
 
 === Compiling with "Other Options"
 
@@ -121,7 +121,7 @@ SecDebugLog appears to be enabled by default (`SecDebugLog....enabled`), but thi
 sudo ./configure --with-curl=/usr --with-lmdb=/usr --enable-debug-logs
 ----
 
-== Configuration Output
+=== Configuration Output
 
 Ensure "Configuration Output" has found LibCURL, YAJL, LMDB, LibXML2, SSDEEP, LUA, and your included other options (as an example, all options are included except afl fuzzer)
 
@@ -160,7 +160,7 @@ ModSecurity - v3.0.4-87-g8da787a3 for Linux
    + Treating pm operations as critical section    ....enabled
 ----
 
-== Make & Make Install ModSecurity
+=== Make & Make Install ModSecurity
 
 Make & install
 
@@ -169,7 +169,7 @@ sudo make
 sudo make install
 ----
 
-== ModSec Config to mods-available
+=== ModSec Config to mods-available
 
 Copy modsecurity.conf to apache2 mods-available
 
@@ -177,7 +177,7 @@ Copy modsecurity.conf to apache2 mods-available
 sudo cp /opt/ModSecurity/modsecurity.conf-recommended /etc/apache2/mods-available/modsecurity.conf
 ----
 
-== LoadModule Directive in apache2.conf
+=== LoadModule Directive in apache2.conf
 
 ----
 sudo nano /etc/apache2/apache2.conf
@@ -205,7 +205,7 @@ Restart apache2 to ensure stability
 sudo systemctl restart apache2.service
 ----
 
-= Get & Compile ModSecurity-apache Module
+== Get & Compile ModSecurity-apache Module
 
 Change --branch if necessary
 
@@ -218,7 +218,7 @@ sudo make
 sudo make install
 ----
 
-= Get & Configure OWASP Rule Set
+== Get & Configure OWASP Rule Set
 
 Change --branch if necessary
 
@@ -242,7 +242,7 @@ Copy OWASP CRS rules to apache2
 sudo cp -r /opt/ModSecurity/coreruleset/rules /etc/apache2/
 ----
 
-== Copy crs-setup
+=== Copy crs-setup
 
 Copy & rename crs-setup.conf
 
@@ -250,7 +250,7 @@ Copy & rename crs-setup.conf
 sudo cp /opt/ModSecurity/coreruleset/crs-setup.conf.example /etc/apache2/conf-available/crs-setup.conf
 ----
 
-= Disbale SecUnicodeMapFile (due to unicode.mapping error)
+== Disbale SecUnicodeMapFile (due to unicode.mapping error)
 
 Until the bug is fixed, this will be required
 to prevent the unicode.mapping error
@@ -265,7 +265,7 @@ Comment out the line:
 SecUnicodeMapFile unicode.mapping 20127
 ----
 
-= Enable modsecurity, include conf, crs-setup, and rules
+== Enable modsecurity, include conf, crs-setup, and rules
 
 ----
 sudo nano /etc/apache2/apache2.conf
